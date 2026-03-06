@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاشف الفطريات الجلدية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="medical-icon">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+            <h1>كاشف الفطريات الجلدية</h1>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="container">
+            <div class="medical-icon-container">
+                <i class="fas fa-user-md"></i>
+            </div>
+            
+            <h2>تسجيل الدخول</h2>
+            
+            <form class="login-form">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                    <i class="fas fa-lock"></i>
+                    <button type="button" class="toggle-password">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn-primary">تسجيل الدخول</button>
+                
+                <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+            </form>
+            
+            <div class="footer-links">
+                <a href="#" class="create-account">ليس لديك حساب؟ إنشاء حساب جديد</a>
+                <p class="terms">التسجيل الدخول يعني الموافقة على الشروط والأحكام وسياسة الخصوصية</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <div class="container">
+            <h2>كاشف الفطريات الجلدية</h2>
+            <p class="subtitle">قم بتصوير أو رفع صورة المنطقة المصابة للحصول على تشخيص فوري</p>
+            
+            <div class="instructions-card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <span>تعليمات التصوير</span>
+                </div>
+                <ul class="instructions-list">
+                    <li>• تأكد من وضوح الصورة ووجود الإضاءة</li>
+                    <li>• قرب من المنطقة المصابة المشتبهة</li>
+                    <li>• تجنب استخدام الفلاش</li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-primary" id="take-photo-btn">
+                    <i class="fas fa-camera"></i>
+                    التقط صورة جديدة
+                </button>
+                
+                <button class="btn-secondary" id="upload-photo-btn">
+                    <i class="fas fa-images"></i>
+                    رفع صورة من المعرض
+                </button>
+            </div>
+            
+            <div class="warning-note">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>تنبيه: هذا التطبيق مخصص للاستخدام الإرشادي فقط ولا يغني عن استشارة الطبيب المختص</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis Screen -->
+    <div id="analysis-screen" class="screen">
+        <div class="container">
+            <h2>جاري التحليل</h2>
+            <p class="subtitle">الذكاء الاصطناعي يحلل الصورة...</p>
+            
+            <div class="progress-container">
+                <div class="progress-circle">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle" cx="100" cy="100" r="90"></circle>
+                    </svg>
+                    <div class="progress-text">
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-steps">
+                <div class="step" id="step-1">
+                    <i class="fas fa-search"></i>
+                    <span>تحليل الصورة</span>
+                    <i class="fas fa-check step-check"></i>
+                </div>
+                <div class="step" id="step-2">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>فحص الأنماط</span>
+                    <i class="fas fa-check step-check"></i>
+                </div>
+                <div class="step" id="step-3">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>نتائج التشخيص</span>
+                    <i class="fas fa-check step-check"></i>
+                </div>
+            </div>
+            
+            <div class="progress-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <h2>نتائج التحليل</h2>
+            <p class="subtitle">تم تحليل الصورة بنجاح</p>
+            
+            <div class="image-placeholder">
+                <i class="fas fa-image"></i>
+                <span>الصورة المحللة</span>
+            </div>
+            
+            <div class="diagnosis-card">
+                <div class="diagnosis-header">
+                    <span class="severity-badge moderate">متوسطة</span>
+                    <span class="diagnosis-label">التشخيص</span>
+                </div>
+                <h3 class="diagnosis-title">التهاب فطري (Tinea Corporis)</h3>
+                <p class="accuracy">دقة التشخيص: 87%</p>
+                <p class="diagnosis-description">
+                    تم اكتشاف عدوى فطرية على الجلد يُنصح بمراجعة طبيب الجلدية للحصول على العلاج المناسب
+                </p>
+            </div>
+            
+            <div class="recommendations-card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <span>التوصيات</span>
+                </div>
+                <ul class="recommendations-list">
+                    <li>• مراجعة طبيب الجلدية وتجنب المنطقة المصابة</li>
+                    <li>• تجنب مشاركة الملابس أو المناشف الشخصية</li>
+                    <li>• استخدم مضاد الفطريات الموضعي حسب توجيهات الطبيب</li>
+                </ul>
+            </div>
+            
+            <div class="warning-card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>تنبيه مهم</span>
+                </div>
+                <p>هذه النتائج إرشادية فقط لأغراض فحص أولية. يجب عليك مراجعة طبيب مختص للحصول على تشخيص دقيق وخطة علاج مناسبة</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-primary" id="more-info-btn">
+                    <i class="fas fa-info-circle"></i>
+                    معلومات إضافية
+                </button>
+                
+                <button class="btn-secondary" id="new-analysis-btn">
+                    <i class="fas fa-redo"></i>
+                    تحليل صورة جديدة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Input (Hidden) -->
+    <input type="file" id="file-input" accept="image/*" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
+

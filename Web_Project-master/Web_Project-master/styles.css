@@ -1,0 +1,749 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #F8FAFC;
+    color: #1E293B;
+    line-height: 1.6;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 24px;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Typography */
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1E293B;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1E293B;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #64748B;
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+/* Splash Screen */
+#splash-screen {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.medical-icon {
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 60px;
+}
+
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+.loading-dots span {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    animation: loading 1.4s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Login Screen */
+.medical-icon-container {
+    width: 120px;
+    height: 120px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 60px;
+    color: #2563EB;
+}
+
+.login-form {
+    margin-bottom: 32px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 20px 60px 20px 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 18px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-group i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748B;
+    font-size: 20px;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 20px 32px;
+    background: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 20px 32px;
+    background: transparent;
+    color: #2563EB;
+    border: 2px solid #2563EB;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn-secondary:hover {
+    background: #2563EB;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Links */
+.forgot-password {
+    display: block;
+    text-align: center;
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.create-account {
+    display: block;
+    text-align: center;
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.terms {
+    font-size: 14px;
+    color: #64748B;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Cards */
+.instructions-card,
+.recommendations-card {
+    background: rgba(37, 99, 235, 0.05);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 48px;
+}
+
+.diagnosis-card {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.warning-card {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 48px;
+}
+
+.warning-note {
+    background: rgba(245, 158, 11, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 48px;
+}
+
+.warning-note i {
+    color: #F59E0B;
+    font-size: 24px;
+    margin-top: 2px;
+}
+
+.warning-note span {
+    font-size: 16px;
+    color: #F59E0B;
+    line-height: 1.5;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #2563EB;
+}
+
+.instructions-list,
+.recommendations-list {
+    list-style: none;
+    padding: 0;
+}
+
+.instructions-list li,
+.recommendations-list li {
+    font-size: 16px;
+    color: #64748B;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+/* Diagnosis Card Elements */
+.diagnosis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.severity-badge {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.severity-badge.moderate {
+    background: #F59E0B;
+}
+
+.diagnosis-label {
+    font-weight: 600;
+    font-size: 18px;
+    color: #1E293B;
+}
+
+.diagnosis-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 12px;
+}
+
+.accuracy {
+    font-size: 16px;
+    color: #64748B;
+    margin-bottom: 20px;
+}
+
+.diagnosis-description {
+    font-size: 18px;
+    color: #1E293B;
+    line-height: 1.6;
+}
+
+/* Image Placeholder */
+.image-placeholder {
+    width: 100%;
+    height: 300px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.image-placeholder i {
+    font-size: 80px;
+    color: #64748B;
+    margin-bottom: 16px;
+}
+
+.image-placeholder span {
+    font-size: 18px;
+    color: #64748B;
+}
+
+/* Progress Circle */
+.progress-container {
+    display: flex;
+    justify-content: center;
+    margin: 64px 0;
+}
+
+.progress-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    stroke: #E2E8F0;
+    stroke-width: 10;
+    fill: transparent;
+    stroke-dasharray: 565;
+    stroke-dashoffset: 565;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-ring-circle.active {
+    stroke: #2563EB;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: 700;
+    color: #2563EB;
+}
+
+/* Progress Steps */
+.progress-steps {
+    margin-bottom: 64px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #F8FAFC;
+    transition: all 0.3s ease;
+}
+
+.step.completed {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: #10B981;
+}
+
+.step i:first-child {
+    color: #64748B;
+    margin-left: 12px;
+    width: 24px;
+    font-size: 20px;
+}
+
+.step.completed i:first-child {
+    color: #10B981;
+}
+
+.step span {
+    flex: 1;
+    font-size: 18px;
+    color: #64748B;
+}
+
+.step.completed span {
+    color: #10B981;
+    font-weight: 600;
+}
+
+.step-check {
+    opacity: 0;
+    color: #10B981;
+    font-size: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.step.completed .step-check {
+    opacity: 1;
+}
+
+/* Progress Dots */
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: #2563EB;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Action Buttons Container */
+.action-buttons {
+    margin-top: 48px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 32px;
+    }
+    
+    .medical-icon,
+    .medical-icon-container {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
+        margin-bottom: 24px;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        padding: 16px 24px;
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+    
+    .input-group input {
+        padding: 16px 48px 16px 16px;
+        font-size: 16px;
+    }
+    
+    .input-group i,
+    .toggle-password {
+        font-size: 16px;
+    }
+    
+    .input-group i {
+        right: 16px;
+    }
+    
+    .toggle-password {
+        left: 16px;
+    }
+    
+    .instructions-card,
+    .recommendations-card,
+    .diagnosis-card,
+    .warning-card {
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .warning-note {
+        padding: 16px;
+        margin-top: 32px;
+    }
+    
+    .card-header {
+        font-size: 16px;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    
+    .instructions-list li,
+    .recommendations-list li {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+    
+    .progress-circle {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .progress-ring-circle {
+        stroke-width: 8;
+        stroke-dasharray: 408;
+        stroke-dashoffset: 408;
+    }
+    
+    .progress-text {
+        font-size: 32px;
+    }
+    
+    .progress-container {
+        margin: 48px 0;
+    }
+    
+    .progress-steps {
+        margin-bottom: 48px;
+    }
+    
+    .step {
+        padding: 12px 16px;
+        margin-bottom: 16px;
+    }
+    
+    .step span {
+        font-size: 16px;
+    }
+    
+    .step i:first-child {
+        margin-left: 8px;
+        width: 20px;
+        font-size: 16px;
+    }
+    
+    .step-check {
+        font-size: 16px;
+    }
+    
+    .progress-dots {
+        gap: 8px;
+        margin-bottom: 32px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .image-placeholder {
+        height: 200px;
+    }
+    
+    .image-placeholder i {
+        font-size: 60px;
+        margin-bottom: 8px;
+    }
+    
+    .image-placeholder span {
+        font-size: 16px;
+    }
+    
+    .diagnosis-title {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+    
+    .diagnosis-label {
+        font-size: 16px;
+    }
+    
+    .diagnosis-description {
+        font-size: 16px;
+    }
+    
+    .accuracy {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+    
+    .severity-badge {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .action-buttons {
+        margin-top: 32px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.screen.active {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Hover Effects */
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+.input-group input:hover {
+    border-color: #CBD5E1;
+}
+
+.step:hover {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Focus States */
+.btn-primary:focus,
+.btn-secondary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+/* Loading States */
+.btn-primary.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.btn-primary.loading::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
